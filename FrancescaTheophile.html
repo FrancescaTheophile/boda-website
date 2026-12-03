@@ -67,7 +67,7 @@ main.show .ln,main.show .fl,main.show .leaf,main.show .bg{animation-play-state:r
 label.t{display:block;margin:22px 0 8px;font-size:.78rem;letter-spacing:.28em;text-transform:uppercase;color:var(--soft)}
 input[type=text]{width:100%;font:inherit;font-size:1.3rem;padding:8px 2px;border:0;border-bottom:1px solid var(--ink);background:transparent;color:var(--ink);border-radius:0}
 input:focus{outline:0;border-bottom-width:2px}
-.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.opts{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
 .opt{font:inherit;font-size:1.15rem;line-height:1.2;padding:12px 4px;background:transparent;border:1px solid var(--ink);color:var(--ink);cursor:pointer;transition:.25s}
 .opt.on{background:var(--ink);color:var(--bg)}
 #guests{display:none}
@@ -154,7 +154,7 @@ input[type=text]{font-size:1.55rem;font-weight:600}
 .send{font-size:1.3rem;font-weight:700}
 .err,.thanks p{font-weight:600}
 .sign{font-weight:600;font-size:1.25rem}
-/* message personnalisé (affiché si "Quizás sí") */
+/* message facultatif (affiché si "Sí") */
 #msgBox{display:none}
 #msg{display:block;width:100%;font:inherit;font-size:1.35rem;font-weight:600;line-height:1.35;padding:10px 12px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);border-radius:0;resize:vertical;min-height:90px}
 #msg::placeholder{color:var(--soft);opacity:.8;font-style:italic;font-weight:500}
@@ -265,7 +265,6 @@ input[type=text]{font-size:1.55rem;font-weight:600}
       <label class="t">¿Nos acompañarás?<span class="fr">Serez-vous des nôtres ?</span></label>
       <div class="opts">
         <button class="opt" data-v="Sí · Oui">Sí<span class="fr">Oui</span></button>
-        <button class="opt" data-v="Quizás sí · Peut-être oui">Quizás sí<span class="fr">Peut-être</span></button>
         <button class="opt" data-v="No · Non">No<span class="fr">Non</span></button>
       </div>
       <div id="guests">
@@ -273,7 +272,7 @@ input[type=text]{font-size:1.55rem;font-weight:600}
         <div class="step"><button id="minus" aria-label="−">−</button><span id="num">1</span><button id="plus" aria-label="+">+</button></div>
       </div>
       <div id="msgBox">
-        <label class="t" for="msg">¿Cuándo podrás confirmar tu asistencia, o por qué motivo?<span class="fr">Quand pourrez-vous confirmer votre présence, ou pour quelle raison ?</span></label>
+        <label class="t" for="msg">Un mensaje para nosotros<span class="fr">Un petit mot pour nous</span></label>
         <textarea id="msg" rows="3" maxlength="500" placeholder="Opcional · Facultatif"></textarea>
       </div>
       <div class="err" id="err"></div>
@@ -304,7 +303,7 @@ input[type=text]{font-size:1.55rem;font-weight:600}
   opts.forEach(function(b){b.addEventListener('click',function(){
     opts.forEach(function(o){o.classList.remove('on')});b.classList.add('on');val=b.dataset.v;
     g.style.display=val.indexOf('No ·')===0?'none':'block';
-    mb.style.display=val.indexOf('Quizás')===0?'block':'none';
+    mb.style.display=val.indexOf('Sí')===0?'block':'none';
   })});
   document.getElementById('minus').onclick=function(){n=Math.max(1,n-1);num.textContent=n};
   document.getElementById('plus').onclick=function(){n=Math.min(10,n+1);num.textContent=n};
@@ -314,7 +313,7 @@ input[type=text]{font-size:1.55rem;font-weight:600}
     if(!val){err.textContent='Elige una respuesta · Choisissez une réponse';return}
     err.textContent='';
     var show=function(){
-    var no=val.indexOf('No ·')===0,maybe=val.indexOf('Quizás')===0,note=maybe?document.getElementById('msg').value.trim():'',t=document.getElementById('thanks');
+    var no=val.indexOf('No ·')===0,yesV=val.indexOf('Sí')===0,note=yesV?document.getElementById('msg').value.trim():'',t=document.getElementById('thanks');
     var h=no?'Te echaremos de menos · Vous nous manquerez':'Gracias por tu respuesta · Merci de votre réponse';
     var p=no?'Gracias por avisarnos, '+name+'.\nMerci de nous avoir prévenus, '+name+'.'
             :name+' — '+val+' — '+n+(n===1?' persona · personne':' personas · personnes');
@@ -324,8 +323,8 @@ input[type=text]{font-size:1.55rem;font-weight:600}
     document.getElementById('formArea').hidden=true;t.hidden=false;
     if(val.indexOf('Sí')===0)document.getElementById('yesExtra').hidden=false;
     };
-    var isNo=val.indexOf('No ·')===0,isMaybe=val.indexOf('Quizás')===0,
-        msgTxt=isMaybe?document.getElementById('msg').value.trim():'',
+    var isNo=val.indexOf('No ·')===0,isYes=val.indexOf('Sí')===0,
+        msgTxt=isYes?document.getElementById('msg').value.trim():'',
         d=new URLSearchParams(),btn=document.getElementById('send');
     var f={'Timestamp':new Date().toISOString(),'Guest Name':name,'Attending':val,'Number of Guests':isNo?'':String(n),'Message':msgTxt};
     for(var k in f)d.append(k,f[k]);
