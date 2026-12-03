@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Francesca &amp; Theophile · Boda / Mariage</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=Playfair+Display:ital,wght@1,500;1,600&display=swap">
+<style>
+:root{--bg:#f9f6ef;--ink:#6e1f35;--soft:#9a5a6c;--line:#d9bcc3;--olive:#6e1f35;--beige:#f9f6ef;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#4c1d2a;--ink:#efe9d6;--soft:#e3c9cf;--line:#7a4252}}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Cormorant Garamond",Georgia,"Times New Roman",serif;min-height:100vh;overflow-x:hidden}
+/* intro */
+#intro{position:fixed;inset:0;background:#f9f6ef;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;z-index:5;cursor:pointer;transition:opacity .9s,transform .9s}
+#intro.gone{opacity:0;transform:scale(1.1);pointer-events:none}
+.env{position:relative;width:min(90vw,460px);aspect-ratio:7/4;perspective:900px;animation:float 3.5s ease-in-out infinite}
+.env.open{animation:none}
+.env>div{position:absolute;inset:0}
+.back{background:#fffdf7;border:1.5px solid #6e1f35;border-radius:24px;box-shadow:0 14px 30px rgba(110,31,53,.18)}
+.back::after{content:"";position:absolute;inset:8px;border:1px solid #d9bcc3;border-radius:17px}
+.paper{inset:7% 6% 5%!important;background:#fdfbf8;border:1px solid #d9bcc3;border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#6e1f35;letter-spacing:.25em;text-transform:uppercase;font-size:.8rem;transition:transform .9s .5s;text-align:center;gap:6px}
+.paper b{font-weight:400;font-size:1.25rem;letter-spacing:.1em;text-transform:none;font-style:italic}
+.open .paper{transform:translateY(-40%)}
+.front svg,.flap svg{width:100%;height:100%;display:block;overflow:visible}
+.flap svg{position:absolute;inset:0;backface-visibility:hidden}.flap svg.lin{transform:rotateX(180deg)}
+.flap{transform-style:preserve-3d;transform-origin:top;transition:transform .8s;z-index:3}
+.open .flap{transform:rotateX(180deg);z-index:0}
+.env>.seal{inset:auto;left:50%;top:50%;width:80px;height:80px;margin:-40px 0 0 -40px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#8a2c48,#6e1f35 60%,#561628);color:#f2ecdc;display:flex;align-items:center;justify-content:center;font-style:italic;font-weight:500;font-size:1.6rem;letter-spacing:.04em;outline:1.5px solid rgba(242,236,220,.65);outline-offset:-8px;z-index:4;box-shadow:0 0 0 4px #fffdf7,0 0 0 5.5px #6e1f35,0 8px 14px rgba(86,22,40,.35);transition:opacity .3s}
+.open .seal{opacity:0}
+.hint{color:#6e1f35;letter-spacing:.35em;font-size:.8rem;text-align:center;animation:pulse 2.4s infinite;line-height:1.8}
+.hint i{display:block;letter-spacing:.2em;opacity:.8}
+@keyframes float{50%{transform:translateY(-8px)}}
+@keyframes pulse{50%{opacity:.4}}
+/* invitation */
+main{max-width:540px;margin:0 auto;padding:30px 18px 60px;opacity:0;transform:translateY(20px);transition:opacity 1.2s .2s,transform 1.2s .2s}
+main.show{opacity:1;transform:none}
+.frame{border:1px solid var(--ink);padding:6px}
+.inner{border:1px solid var(--line);padding:44px 22px 40px;text-align:center}
+.cap{text-transform:uppercase;letter-spacing:.32em;font-size:.78rem;color:var(--soft)}
+h1{font-weight:300;font-size:clamp(2.3rem,10.5vw,3.5rem);line-height:1.1;margin:.5em 0 .2em;letter-spacing:.04em}
+h1 em{display:block;font-style:normal;font-size:.6em;font-weight:300;margin:.1em 0}
+.lead{margin:0 auto;max-width:330px;font-size:1.2rem;line-height:1.45}
+.orn{display:block;margin:26px auto;width:120px;height:14px}
+.date{font-size:1.5rem;letter-spacing:.2em;text-transform:uppercase;font-weight:400}
+.place{margin-top:14px;font-size:1.25rem}
+.later{margin-top:18px;font-size:1.05rem;color:var(--soft)}
+/* drawing */
+.couple{display:block;width:min(88%,320px);margin:20px auto 6px;overflow:visible}
+.ln{fill:none;stroke:var(--ink);stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 2.6s ease forwards;animation-delay:calc(var(--i,0)*.22s);animation-play-state:paused}
+main.show .ln,main.show .fl,main.show .leaf,main.show .bg{animation-play-state:running}
+.fl{fill:var(--ink);opacity:0;animation:fin 1.6s 2.2s forwards;animation-play-state:paused}
+.leaf{fill:var(--ink);opacity:0;animation:fin 1.4s 3s forwards;animation-play-state:paused}
+.bg{fill:#c2477a;opacity:0;animation:fin 1.4s 3s forwards;animation-play-state:paused}
+.sway{transform-box:fill-box;transform-origin:50% 0;animation:sway 4.5s ease-in-out infinite}
+.fall{fill:var(--soft);opacity:0;animation:fall 7s linear infinite}
+.veil{transform-box:fill-box;transform-origin:0 0;animation:veil 6s ease-in-out infinite}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes fin{to{opacity:.9}}
+@keyframes sway{50%{transform:rotate(3deg)}}
+@keyframes veil{50%{transform:skewX(-2deg)}}
+@keyframes fall{0%{opacity:0;transform:translate(0,0) rotate(0)}15%{opacity:.7}100%{opacity:0;transform:translate(18px,150px) rotate(140deg)}}
+/* rsvp */
+.rsvp{text-align:left;margin-top:6px}
+.rsvp h2{font-weight:400;text-align:center;margin:0 0 4px;font-size:1.7rem;letter-spacing:.12em;text-transform:uppercase}
+label.t{display:block;margin:22px 0 8px;font-size:.78rem;letter-spacing:.28em;text-transform:uppercase;color:var(--soft)}
+input[type=text]{width:100%;font:inherit;font-size:1.3rem;padding:8px 2px;border:0;border-bottom:1px solid var(--ink);background:transparent;color:var(--ink);border-radius:0}
+input:focus{outline:0;border-bottom-width:2px}
+.opts{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.opt{font:inherit;font-size:1.15rem;line-height:1.2;padding:12px 4px;background:transparent;border:1px solid var(--ink);color:var(--ink);cursor:pointer;transition:.25s}
+.opt.on{background:var(--ink);color:var(--bg)}
+#guests{display:none}
+.step{display:flex;align-items:center;justify-content:center;gap:28px}
+.step button{width:40px;height:40px;border-radius:50%;border:1px solid var(--ink);background:transparent;color:var(--ink);font:inherit;font-size:1.5rem;line-height:1;cursor:pointer}
+.step span{font-size:2rem;min-width:36px;text-align:center}
+.send{margin-top:28px;width:100%;font:inherit;font-size:1rem;letter-spacing:.3em;text-transform:uppercase;padding:15px 8px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+.err{min-height:1.3em;text-align:center;margin-top:10px;font-style:italic}
+.thanks{text-align:center;animation:fade .9s}
+.thanks h3{font-weight:300;font-size:2rem;margin:0 0 10px;font-style:italic}
+.thanks button{margin-top:14px;font:inherit;padding:8px 20px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;letter-spacing:.1em}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}}
+.sign{margin-top:34px;font-style:italic;font-size:1.15rem}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.ln{stroke-dashoffset:0}.fl,.leaf,.bg{opacity:.9}}
+/* ===== Polices : espagnol = Josefin Sans, français = Lora. Même style pour les deux (pas de majuscules), seule la police change ===== */
+:root{--f-es:"Cormorant Garamond",Georgia,"Times New Roman",serif;--f-fr:"Cormorant Garamond",Georgia,"Times New Roman",serif;--soft:#85404f}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--soft:#f0dde1}}
+body{font-weight:500;font-size-adjust:none}
+h1{font-weight:500}
+.cap,.lead,.date,.place,.later,.hint,.paper span,.rsvp h2,label.t,.opt,.send{font-family:var(--f-es);text-transform:none;font-style:normal}
+.fr{display:block;font-family:var(--f-fr);font-style:normal;text-transform:none;letter-spacing:inherit;font-size:1em;font-weight:inherit;color:inherit;opacity:1}
+.hint i{font-family:var(--f-fr);font-style:normal;letter-spacing:inherit;opacity:1}
+label.t .fr{display:inline;margin-left:6px}
+.paper span .fr{display:inline}
+/* textes plus épais */
+.cap{font-size:1.05rem;letter-spacing:.1em;font-weight:500;color:var(--soft)}
+.lead{font-size:1.2rem;font-weight:500}
+.date{font-size:1.85rem;letter-spacing:.02em;line-height:1.3;font-weight:600}
+.place{font-size:1.25rem;font-weight:600}
+.later{font-size:1.1rem;font-weight:500;color:var(--soft)}
+.hint{font-size:1rem;letter-spacing:.08em;font-weight:500}
+.paper{text-transform:none;letter-spacing:.06em;font-size:1rem;font-weight:500}
+.sign{font-weight:600}
+/* questionnaire */
+.rsvp{font-weight:600}
+.rsvp h2{font-weight:600;font-size:1.7rem;letter-spacing:.04em}
+label.t{font-size:1.05rem;letter-spacing:.02em;font-weight:600;color:var(--ink);margin:26px 0 10px}
+input[type=text]{font-size:1.35rem;font-weight:600;border-bottom-width:1.5px}
+.opt{font-size:1.05rem;font-weight:600;padding:14px 2px;border-width:1.5px}
+.step span{font-size:2.3rem;font-weight:600}
+.step button{width:46px;height:46px;font-size:1.7rem;border-width:1.5px}
+.send{font-size:1.15rem;letter-spacing:.05em;font-weight:600;padding:15px 8px;margin-top:8px}
+.err{min-height:.9em;margin-top:2px}
+#guests label.t{margin-bottom:8px}
+.err{font-size:1.15rem;font-weight:600}
+.thanks p{font-size:1.25rem;font-weight:500}
+.thanks button{font-size:1.1rem;font-weight:600}
+/* boutons sélectionnés / envoyer : le français suit la couleur du bouton */
+.opt .fr,.send .fr{color:inherit}
+.opt.on,.opt.on .fr{color:var(--bg)}
+.send,.send .fr{color:var(--bg)}
+/* enveloppe : retour à la police d'origine (Cormorant Garamond, majuscules) */
+#intro{font-family:"Cormorant Garamond",Georgia,"Times New Roman",serif;font-size-adjust:none}
+#intro .paper,#intro .paper span,#intro .paper b,#intro .seal,#intro .hint,#intro .hint i{font-family:"Cormorant Garamond",Georgia,"Times New Roman",serif;font-size-adjust:none}
+#intro .paper{text-transform:uppercase;letter-spacing:.25em;font-size:.8rem;font-weight:500}
+#intro .paper span .fr{display:inline;font-family:inherit;text-transform:inherit}
+#intro .paper b{font-weight:500;font-style:italic;text-transform:none;letter-spacing:.1em;font-size:1.25rem}
+#intro .seal{font-weight:600}
+#intro .hint{text-transform:uppercase;letter-spacing:.35em;font-size:.8rem;font-weight:600;line-height:1.8}
+#intro .hint i{text-transform:uppercase;letter-spacing:.2em;font-style:italic;font-weight:500;opacity:.85}
+/* plus d'espace entre les textes */
+.inner{padding-top:50px}
+h1{margin:.1em 0 .75em}
+.lead{margin-top:0;line-height:1.55}
+.orn{margin:34px auto}
+.fr{margin-top:.3em}
+label.t .fr{margin-top:0}
+.place{margin-top:26px}
+.later{margin-top:28px;line-height:1.5}
+.rsvp h2{margin-bottom:10px}
+label.t{margin-top:34px}
+.sign{margin-top:46px}
+/* carte : police Cormorant Garamond partout, espagnol droit, français en italique */
+.fr,.hint i{font-style:italic}
+h1{font-weight:600}
+.lead{font-size:1.35rem;font-weight:600}
+.date{font-size:1.95rem;font-weight:700;letter-spacing:.03em}
+.place{font-size:1.45rem;font-weight:600}
+.later{font-size:1.25rem;font-weight:600}
+.rsvp h2{font-size:1.95rem;font-weight:700}
+label.t{font-size:1.2rem;font-weight:700}
+input[type=text]{font-size:1.55rem;font-weight:600}
+.opt{font-size:1.3rem;font-weight:700}
+.send{font-size:1.3rem;font-weight:700}
+.err,.thanks p{font-weight:600}
+.sign{font-weight:600;font-size:1.25rem}
+/* message facultatif (affiché si "Sí") */
+#msgBox{display:none}
+#msg{display:block;width:100%;font:inherit;font-size:1.35rem;font-weight:600;line-height:1.35;padding:10px 12px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);border-radius:0;resize:vertical;min-height:90px}
+#msg::placeholder{color:var(--soft);opacity:.8;font-style:italic;font-weight:500}
+#msg:focus{outline:0;border-width:2px}
+#intro .heart{display:inline-block;width:.55em;height:.5em;vertical-align:.02em;margin:0 .1em;overflow:visible}
+#intro .seal .heart{width:.6em;height:.55em;margin:0 .04em}
+/* phrase d'annonce espagnole sur une seule ligne */
+.lead{max-width:none}
+.lead .one{display:block;white-space:nowrap;font-size:min(1.35rem,calc((100vw - 88px)/19))}
+.lead .fr{max-width:330px;margin-left:auto;margin-right:auto}
+@media (max-width:420px){.inner{padding-left:14px;padding-right:14px}}
+/* message de remerciement : le texte saisi passe à la ligne */
+.thanks,.thanks h3,.thanks p{max-width:100%;overflow-wrap:anywhere;word-break:break-word;white-space:normal}
+.thanks p{white-space:pre-wrap!important;line-height:1.5}
+/* texte affiché quand la réponse est "Sí" */
+.yes{text-align:center;margin-top:22px;animation:fade 1.2s}
+.wait{font-size:1.7rem;font-weight:600;line-height:1.3}
+.wait .fr{font-size:1.5rem;margin-top:.15em}
+</style>
+</head>
+<body>
+<div id="intro" role="button" tabindex="0" aria-label="Abrir / Ouvrir">
+  <div class="env" id="env">
+    <div class="back"></div>
+    <div class="paper"><span>Boda · <span class="fr" style="display:inline">Mariage</span></span><b>Francesca <svg class="heart" viewBox="0 0 26 25" aria-hidden="true"><path d="M5.500 23.200C8.500 24.200 11.800 23.200 13 21.600C20 16 25 11.500 23.200 7C21.700 3 15.500 2.600 13 7.600C10.500 2.600 4.300 3 2.800 7C1 11.500 6 16 13 21.600" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg> Theophile</b></div>
+    <div class="front"><svg viewBox="0 0 350 200" preserveAspectRatio="none"><path d="M1 19Q1 1 19 1L175 112L331 1Q349 1 349 19V181Q349 199 331 199H19Q1 199 1 181Z" fill="#fffdf7" stroke="#6e1f35" stroke-width="1.5" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><path d="M8 192L130 100M342 192L220 100" fill="none" stroke="#d9bcc3" stroke-width="1" vector-effect="non-scaling-stroke"/></svg></div>
+    <div class="flap"><svg viewBox="0 0 350 200" preserveAspectRatio="none"><path d="M1 19Q1 1 19 1H331Q349 1 349 19L175 122Z" fill="#fffdf7" stroke="#6e1f35" stroke-width="1.5" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><path d="M14 8H336L175 111Z" fill="none" stroke="#d9bcc3" stroke-width="1" vector-effect="non-scaling-stroke"/></svg><svg class="lin" viewBox="0 0 350 200" preserveAspectRatio="none"><path d="M1 19Q1 1 19 1H331Q349 1 349 19L175 122Z" fill="#6e1f35" stroke="#6e1f35" stroke-width="1.5" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><path d="M14 8H336L175 111Z" fill="none" stroke="rgba(242,236,220,.5)" stroke-width="1" vector-effect="non-scaling-stroke"/></svg></div>
+    <div class="seal">F<svg class="heart" viewBox="0 0 26 25" aria-hidden="true"><path d="M5.500 23.200C8.500 24.200 11.800 23.200 13 21.600C20 16 25 11.500 23.200 7C21.700 3 15.500 2.600 13 7.600C10.500 2.600 4.300 3 2.800 7C1 11.500 6 16 13 21.600" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>T</div>
+  </div>
+  <div class="hint">Toca para abrir<i>Touchez pour ouvrir</i></div>
+</div>
+
+<main id="card">
+ <div class="frame"><div class="inner">
+  <h1>Francesca <em>&amp;</em> Theophile</h1>
+  <p class="lead"><span class="one">tienen la alegría de anunciarles su boda</span><span class="fr">ont la joie de vous annoncer leur mariage</span></p>
+
+  <svg class="couple" viewBox="0 0 300 350" aria-label="Ilustración de los novios / Illustration des mariés">
+    <path class="ln" pathLength="1" style="--i:0" d="M30 340H270"/>
+    <!-- groom -->
+    <ellipse class="ln" pathLength="1" style="--i:1" cx="105" cy="60" rx="12" ry="15"/>
+    <path class="fl" d="M93 56q1-18 12-18t12 18q-6-9-12-9t-12 9z"/>
+    <path class="ln" pathLength="1" style="--i:2" d="M80 102q25-14 50 0l7 122q-32 9-64 0z"/>
+    <path class="ln" pathLength="1" style="--i:3" d="M96 96l9 44 9-44M105 140v82"/>
+    <path class="ln" pathLength="1" style="--i:4" d="M99 98l6 3 6-3v7l-6-3-6 3z"/>
+    <path class="ln" pathLength="1" style="--i:5" d="M87 224l2 112M123 224l-2 112M105 226v110"/>
+    <path class="ln" pathLength="1" style="--i:6" d="M80 104q-8 60-5 116"/>
+    <path class="ln" pathLength="1" style="--i:6" d="M130 104q12 40 8 70q-2 8 14 14"/>
+    <path class="ln" pathLength="1" style="--i:7" d="M80 337h16M114 337h16"/>
+    <!-- bride -->
+    <ellipse class="ln" pathLength="1" style="--i:2" cx="195" cy="60" rx="12" ry="15"/>
+    <path class="fl" d="M183 58q0-18 12-18t12 18q-6-8-12-8t-12 8z"/>
+    <circle class="fl" cx="195" cy="38" r="6"/>
+    <g class="veil">
+      <path class="ln" pathLength="1" style="--i:3" d="M195 46q40 20 38 120q-2 70 14 174"/>
+      <path class="ln" pathLength="1" style="--i:4" d="M195 46q30 30 24 110" opacity=".55"/>
+    </g>
+    <path class="ln" pathLength="1" style="--i:4" d="M181 102q14-7 28 0l-2 52q36 100 44 186H133q8-86 48-186z"/>
+    <path class="ln" pathLength="1" style="--i:5" d="M183 154q12 6 24 0"/>
+    <path class="ln" pathLength="1" style="--i:6" d="M170 200q-14 70-22 140M192 190v150M214 200q12 70 20 140" opacity=".45"/>
+    <path class="ln" pathLength="1" style="--i:5" d="M182 106q-14 30-6 62q4 10 12 16"/>
+    <path class="ln" pathLength="1" style="--i:5" d="M208 106q10 30 2 60q-2 10-20 18"/>
+    <!-- bougainvillea bouquet -->
+<defs><symbol id="bg" viewBox="-10 -10 20 20"><ellipse cy="-5" rx="3.8" ry="5.2"/><ellipse cy="-5" rx="3.8" ry="5.2" transform="rotate(120)"/><ellipse cy="-5" rx="3.8" ry="5.2" transform="rotate(240)"/><circle r="1.6" fill="#f2ecdc"/></symbol></defs>
+<g class="sway">
+<path class="ln" pathLength="1" style="--i:8" d="M186 196Q176 240 160 294"/>
+<path class="ln" pathLength="1" style="--i:8" d="M188 196Q192 240 206 286"/>
+<path class="ln" pathLength="1" style="--i:8" d="M185 196Q185 232 182 264"/>
+<ellipse class="leaf" cx="172" cy="228" rx="2.8" ry="8" transform="rotate(55 172 228)"/>
+<ellipse class="leaf" cx="166" cy="262" rx="2.8" ry="8" transform="rotate(-40 166 262)"/>
+<ellipse class="leaf" cx="180" cy="250" rx="2.8" ry="8" transform="rotate(35 180 250)"/>
+<ellipse class="leaf" cx="197" cy="236" rx="2.8" ry="8" transform="rotate(-45 197 236)"/>
+<ellipse class="leaf" cx="203" cy="268" rx="2.8" ry="8" transform="rotate(40 203 268)"/>
+<use class="bg" href="#bg" x="171.5" y="211.5" width="13" height="13" style="animation-delay:3s"/>
+<use class="bg" href="#bg" x="166.0" y="235.0" width="14" height="14" style="animation-delay:3.1s"/>
+<use class="bg" href="#bg" x="160.0" y="259.0" width="14" height="14" style="animation-delay:3.2s"/>
+<use class="bg" href="#bg" x="154.5" y="284.5" width="13" height="13" style="animation-delay:3.3s"/>
+<use class="bg" href="#bg" x="186.5" y="213.5" width="13" height="13" style="animation-delay:3.4s"/>
+<use class="bg" href="#bg" x="191.0" y="237.0" width="14" height="14" style="animation-delay:3.5s"/>
+<use class="bg" href="#bg" x="196.0" y="259.0" width="14" height="14" style="animation-delay:3.6s"/>
+<use class="bg" href="#bg" x="200.0" y="282.0" width="12" height="12" style="animation-delay:3.7s"/>
+<use class="bg" href="#bg" x="177.0" y="232.0" width="12" height="12" style="animation-delay:3.8s"/>
+<use class="bg" href="#bg" x="176.0" y="256.0" width="12" height="12" style="animation-delay:3.9s"/>
+</g>
+<use class="bg" href="#bg" x="167.0" y="167.0" width="18" height="18" style="animation-delay:3.5s"/>
+<use class="bg" href="#bg" x="188.5" y="171.5" width="17" height="17" style="animation-delay:3.5s"/>
+<use class="bg" href="#bg" x="158.5" y="182.5" width="17" height="17" style="animation-delay:3.5s"/>
+<use class="bg" href="#bg" x="180.0" y="188.0" width="16" height="16" style="animation-delay:3.5s"/>
+<use class="bg" href="#bg" x="175.0" y="173.0" width="22" height="22" style="animation-delay:3.5s"/>
+<ellipse class="fall" cx="60" cy="40" rx="2.5" ry="6" transform="rotate(30 60 40)"/>
+    <ellipse class="fall" cx="250" cy="20" rx="2.5" ry="6" style="animation-delay:2.5s" transform="rotate(-30 250 20)"/>
+    <ellipse class="fall" cx="140" cy="10" rx="2.5" ry="6" style="animation-delay:4.5s" transform="rotate(20 140 10)"/>
+  </svg>
+
+  <svg class="orn" viewBox="0 0 120 14" fill="none" stroke="currentColor" stroke-width="1"><path d="M2 7H50M70 7H118"/><path d="M60 1c4 3 4 9 0 12-4-3-4-9 0-12z"/></svg>
+
+  <div class="date">El 17 de junio de 2028<span class="fr">Le 17 juin 2028</span></div>
+  <div class="place">En el Var, en el sur de Francia<span class="fr">Dans le Var, dans le sud de la France</span></div>
+  <div class="later">Más detalles llegarán muy pronto<span class="fr">Plus de détails suivront prochainement</span></div>
+
+  <svg class="orn" viewBox="0 0 120 14" fill="none" stroke="currentColor" stroke-width="1"><path d="M2 7H50M70 7H118"/><path d="M60 1c4 3 4 9 0 12-4-3-4-9 0-12z"/></svg>
+
+  <section class="rsvp">
+    <div id="formArea">
+      <h2>Confirmación<span class="fr">Réponse</span></h2>
+      <label class="t" for="name">Tu nombre<span class="fr">Votre nom</span></label>
+      <input type="text" id="name" autocomplete="name">
+      <label class="t">¿Nos acompañarás?<span class="fr">Serez-vous des nôtres ?</span></label>
+      <div class="opts">
+        <button class="opt" data-v="Sí · Oui">Sí<span class="fr">Oui</span></button>
+        <button class="opt" data-v="No · Non">No<span class="fr">Non</span></button>
+      </div>
+      <div id="guests">
+        <label class="t" style="text-align:center">¿Cuántos serían?<span class="fr">Nombre de personnes</span></label>
+        <div class="step"><button id="minus" aria-label="−">−</button><span id="num">1</span><button id="plus" aria-label="+">+</button></div>
+      </div>
+      <div id="msgBox">
+        <label class="t" for="msg">Un mensaje para nosotros<span class="fr">Un petit mot pour nous</span></label>
+        <textarea id="msg" rows="3" maxlength="500" placeholder="Opcional · Facultatif"></textarea>
+      </div>
+      <div class="err" id="err"></div>
+      <button class="send" id="send">Enviar<span class="fr">Envoyer</span></button>
+    </div>
+    <div class="thanks" id="thanks" hidden></div>
+    <div class="yes" id="yesExtra" hidden>
+      <div class="wait">Te esperamos con impaciencia<span class="fr">On vous attend avec impatience</span></div>
+    </div>
+  </section>
+  <div class="sign">Francesca &amp; Theophile</div>
+ </div></div>
+</main>
+
+<script>
+(function(){
+  var intro=document.getElementById('intro'),env=document.getElementById('env'),card=document.getElementById('card'),opened=false;
+  function open(){
+    if(opened)return;opened=true;env.classList.add('open');
+    setTimeout(function(){intro.classList.add('gone');card.classList.add('show');window.scrollTo(0,0)},1800);
+    setTimeout(function(){intro.style.display='none'},2800);
+  }
+  intro.addEventListener('click',open);
+  intro.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' ')open()});
+
+  var ENDPOINT='https://script.google.com/macros/s/AKfycbzV-VGdVG19Cx2mgd_-lK2RGDm1x8jAj3p5NP7Otcibr9c8xHibySHesN92BwL4B5VaGA/exec';
+  var val='',n=1,opts=document.querySelectorAll('.opt'),g=document.getElementById('guests'),mb=document.getElementById('msgBox'),num=document.getElementById('num');
+  opts.forEach(function(b){b.addEventListener('click',function(){
+    opts.forEach(function(o){o.classList.remove('on')});b.classList.add('on');val=b.dataset.v;
+    g.style.display=val.indexOf('No ·')===0?'none':'block';
+    mb.style.display=val.indexOf('Sí')===0?'block':'none';
+  })});
+  document.getElementById('minus').onclick=function(){n=Math.max(1,n-1);num.textContent=n};
+  document.getElementById('plus').onclick=function(){n=Math.min(10,n+1);num.textContent=n};
+  document.getElementById('send').onclick=function(){
+    var name=document.getElementById('name').value.trim(),err=document.getElementById('err');
+    if(!name){err.textContent='Escribe tu nombre · Veuillez indiquer votre nom';return}
+    if(!val){err.textContent='Elige una respuesta · Choisissez une réponse';return}
+    err.textContent='';
+    var show=function(){
+    var no=val.indexOf('No ·')===0,yesV=val.indexOf('Sí')===0,note=yesV?document.getElementById('msg').value.trim():'',t=document.getElementById('thanks');
+    var h=no?'Te echaremos de menos · Vous nous manquerez':'Gracias por tu respuesta · Merci de votre réponse';
+    var p=no?'Gracias por avisarnos, '+name+'.\nMerci de nous avoir prévenus, '+name+'.'
+            :name+' — '+val+' — '+n+(n===1?' persona · personne':' personas · personnes');
+    if(note)p+='\n« '+note+' »';
+    t.innerHTML='<h3></h3><p style="white-space:pre-line"></p>';
+    t.children[0].textContent=h;t.children[1].textContent=p;
+    document.getElementById('formArea').hidden=true;t.hidden=false;
+    if(val.indexOf('Sí')===0)document.getElementById('yesExtra').hidden=false;
+    };
+    var isNo=val.indexOf('No ·')===0,isYes=val.indexOf('Sí')===0,
+        msgTxt=isYes?document.getElementById('msg').value.trim():'',
+        d=new URLSearchParams(),btn=document.getElementById('send');
+    var f={'Timestamp':new Date().toISOString(),'Guest Name':name,'Attending':val,'Number of Guests':isNo?'':String(n),'Message':msgTxt};
+    for(var k in f)d.append(k,f[k]);
+    d.append('timestamp',f['Timestamp']);d.append('name',name);d.append('guestName',name);d.append('attending',val);
+    d.append('guests',f['Number of Guests']);d.append('numberOfGuests',f['Number of Guests']);d.append('message',msgTxt);
+    btn.disabled=true;err.textContent='Enviando… · Envoi en cours…';
+    fetch(ENDPOINT,{method:'POST',mode:'no-cors',body:d}).then(function(){err.textContent='';show()}).catch(function(){
+      btn.disabled=false;err.textContent='No se pudo enviar, inténtalo de nuevo · Envoi impossible, réessayez';
+    });
+  };
+})();
+</script>
+</body>
+</html>
