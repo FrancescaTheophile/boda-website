@@ -173,6 +173,13 @@ input[type=text]{font-size:1.55rem;font-weight:600}
 .yes{text-align:center;margin-top:22px;animation:fade 1.2s}
 .wait{font-size:1.7rem;font-weight:600;line-height:1.3}
 .wait .fr{font-size:1.5rem;margin-top:.15em}
+/* bouton musique */
+#mute{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));width:46px;height:46px;border-radius:50%;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);display:none;align-items:center;justify-content:center;cursor:pointer;z-index:4;padding:0;opacity:.9}
+#mute.show{display:flex;animation:fade .9s}
+#mute svg{width:22px;height:22px}
+#mute .off{display:none}
+#mute.muted .on{display:none}
+#mute.muted .off{display:block}
 </style>
 </head>
 <body>
@@ -287,12 +294,60 @@ input[type=text]{font-size:1.55rem;font-weight:600}
  </div></div>
 </main>
 
+<button id="mute" aria-label="Música · Musique" title="Música · Musique"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"/><g class="on"><path d="M16.500 9a4 4 0 0 1 0 6M19 6.500a8 8 0 0 1 0 11"/></g><g class="off"><path d="M17 9l5 6M22 9l-5 6"/></g></svg></button>
+
 <script>
 (function(){
   var intro=document.getElementById('intro'),env=document.getElementById('env'),card=document.getElementById('card'),opened=false;
+  /* ===== Musique : piano doux synthétisé (Web Audio), boucle d'arpèges de mariage ===== */
+  var AC=window.AudioContext||window.webkitAudioContext,ctx=null,master=null,verb=null,muteBtn=document.getElementById('mute'),playing=false,userMuted=false,nextT=0,bar=0;
+  var CH=[[50,62,66,69],[45,61,64,69],[47,62,66,71],[42,61,66,69],[43,62,67,71],[50,62,66,69],[43,62,67,71],[45,61,64,69]];
+  var STEP=0.44;
+  function hz(m){return 440*Math.pow(2,(m-69)/12)}
+  function note(m,t,vel,dur){
+    var f=hz(m),g=ctx.createGain(),lp=ctx.createBiquadFilter();
+    lp.type='lowpass';lp.frequency.value=Math.min(4200,f*7);
+    g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(vel,t+0.012);g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+    [[1,'triangle',1],[2,'sine',0.28],[3,'sine',0.1],[4,'sine',0.04]].forEach(function(h){
+      var o=ctx.createOscillator(),hg=ctx.createGain();o.type=h[1];o.frequency.value=f*h[0];hg.gain.value=h[2];
+      o.connect(hg);hg.connect(g);o.start(t);o.stop(t+dur+0.05);
+    });
+    g.connect(lp);lp.connect(master);lp.connect(verb);
+  }
+  function schedule(){
+    if(!ctx)return;
+    while(nextT<ctx.currentTime+1.5){
+      var c=CH[bar%CH.length],t=nextT,tri=[c[1],c[2],c[3]],seq=[tri[0],tri[1],tri[2],tri[1],tri[2],tri[1],tri[0]];
+      note(c[0],t,0.16,3.6);
+      seq.forEach(function(m,i){note(m,t+(i+1)*STEP,0.07+(i%2)*0.015,2.2)});
+      if(bar%CH.length===0||bar%CH.length===4){note(c[3]+12,t+STEP*4,0.05,3)}
+      nextT+=STEP*8;bar++;
+    }
+  }
+  function startMusic(){
+    if(!AC||playing)return;
+    try{
+      ctx=new AC();master=ctx.createGain();master.gain.setValueAtTime(0.0001,ctx.currentTime);master.gain.exponentialRampToValueAtTime(0.5,ctx.currentTime+3);
+      master.connect(ctx.destination);
+      var len=ctx.sampleRate*2.8,ir=ctx.createBuffer(2,len,ctx.sampleRate);
+      for(var ch=0;ch<2;ch++){var d=ir.getChannelData(ch);for(var i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.6)}
+      var cv=ctx.createConvolver();cv.buffer=ir;verb=ctx.createGain();verb.gain.value=0.55;verb.connect(cv);cv.connect(master);
+      nextT=ctx.currentTime+0.3;bar=0;schedule();setInterval(schedule,400);playing=true;
+    }catch(e){playing=false}
+  }
+  muteBtn.addEventListener('click',function(){
+    if(!ctx)return;
+    userMuted=!userMuted;muteBtn.classList.toggle('muted',userMuted);
+    if(userMuted)ctx.suspend();else ctx.resume();
+  });
+  document.addEventListener('visibilitychange',function(){
+    if(!ctx)return;
+    if(document.hidden)ctx.suspend();else if(!userMuted)ctx.resume();
+  });
+
   function open(){
-    if(opened)return;opened=true;env.classList.add('open');
-    setTimeout(function(){intro.classList.add('gone');card.classList.add('show');window.scrollTo(0,0)},1800);
+    if(opened)return;opened=true;env.classList.add('open');startMusic();
+    setTimeout(function(){intro.classList.add('gone');card.classList.add('show');if(playing)muteBtn.classList.add('show');window.scrollTo(0,0)},1800);
     setTimeout(function(){intro.style.display='none'},2800);
   }
   intro.addEventListener('click',open);
